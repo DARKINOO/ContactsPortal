@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contacts Manager</title>
+    <link rel="stylesheet" href="/public/css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Contact Manager</h1>
+
+    <div class="card">
+        <h2>Add Contact</h2>
+        <input id="firstName" type="text" placeholder="First Name">
+        <input id="lastName" type="text" placeholder="Last Name">
+        <input id="primaryPhone" type="text" placeholder="Primary Phone">
+        <input id="primaryEmail" type="email" placeholder="Primary Email">
+        <input id="company" type="text" placeholder="Company">
+        <input id="jobTitle" type="text" placeholder="Job Title">
+
+        <button onclick="addContact()">Add Contact</button>
+    </div>
+
+
+    <div class="card">
+        <h2>Search Contacts</h2>
+        <input id="searchInput" type="text" placeholder="Search name, company...">
+        <button onclick="searchContacts()">Search</button>
+    </div>
+
+    <div class="card">
+        <h2>All Contacts</h2>
+        <button onclick="loadContacts()">Refresh</button>
+
+        <div id="contactsList"></div>
+    </div>
+
+</div>
+
+<script src="/public/js/contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Management Portal - Login</title>
+    <link rel="stylesheet" href="/public/css/login.css">
+</head>
+<body>
+    <div class="container">
+        <div class="welcome-section">
+            <h1>📋 Contact Portal</h1>
+            <p>Login to your account</p>
+        </div>
+
+        <div class="login-card">
+            <form onsubmit="event.preventDefault(); login();">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="Enter your email" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Enter your password" 
+                        required
+                    >
+                    <div class="error-message" id="errorMessage"></div>
+                </div>
+
+                <button type="submit" class="login-btn">Sign In</button>
+
+                <div class="divider">
+                    <span>New to Contact Portal?</span>
+                </div>
+
+                <div class="signup-link">
+                    Don't have an account? <a href="/views/user/signup.html">Create one here</a>
+                </div>
+            </form>
+
+            <div class="get-user-section">
+                <button type="button" onclick="getMe()">View Current User Info</button>
+                <pre id="output"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script src="/public/js/auth.js"></script>
+</body>
+</html>
