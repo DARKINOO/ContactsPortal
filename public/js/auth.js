@@ -18,7 +18,12 @@ async function login(){
     if(data.token){
         localStorage.setItem('token', data.token);
         alert('Login successful! Token Saved');
-        window.location.href = "\\views\\user\\dashboard.html";
+            if(data.data.role === 'admin'){
+                window.location.href = "/admin";
+                return;
+            } else{
+            window.location.href = "/dashboard";
+        }    
     }
 }
 
@@ -50,7 +55,7 @@ async function signup(){
     if(data.token){
         localStorage.setItem('token', data.token);
         alert('Signup successful! Token Saved');
-        window.location.href = "\\views\\user\\dashboard.html";
+        window.location.href = "/dashboard";
     }
 }
 

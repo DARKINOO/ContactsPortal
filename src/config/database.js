@@ -1,17 +1,14 @@
-const mongoose = require('mongoose');
-require('dotenv').config();
+const { PrismaClient } = require('@prisma/client');
+const prisma = new PrismaClient();
 
-const connectDB = async()=>{
-    try{
-        await mongoose.connect(process.env.MONGODB_URI, {
-            useNewUrlParser: true,
-            useUnifiedTopology: true,
-        });
-        console.log('MongoDB connected successfully');
+const connectDb = async()=>{
+    try {
+        await prisma.$connect();
+        console.log('Connected to SQL Server database successfully');
     } catch (error) {
-        console.error('Error connecting to MongoDB:', error.message);
+        console.error('Error connecting to SQL Server database:', error.message);
         process.exit(1);
     }
 }
 
-module.exports = connectDB;
+module.exports = {prisma, connectDb};

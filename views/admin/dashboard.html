@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Admin Panel</h1>
+
+        <div class="admin-grid">
+            <div class="admin-left">
+                <div class="card">
+                    <h2>Dashboard Summary</h2>
+                    <div style="display:flex;gap:8px;margin-top:8px">
+                        <button onclick="loadDashboard()" class="ghost">Load</button>
+                        <button onclick="loadDashboard()" class="secondary">Refresh</button>
+                    </div>
+                    <div id="dashboard" class="api-output dashboard-cards">
+                        <!-- Dashboard cards will be rendered here -->
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>All Users</h2>
+                    <div style="margin-top:8px">
+                        <button onclick="getAllUsers()" class="ghost">Fetch Users</button>
+                    </div>
+                    <div id="users" class="api-output users-list">
+                        <!-- Users table will render here -->
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>User Activity</h2>
+                    <div style="display:flex;gap:8px;margin-bottom:8px">
+                        <input id="logID" placeholder="User ID">
+                        <button onclick="getUserActivity()" class="ghost">Get Activity</button>
+                    </div>
+                    <div id="activity" class="api-output activity-panel">
+                        <!-- User activity visualization appears here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-right">
+                <div class="card">
+                    <h3>Get User Details</h3>
+                    <div style="display:flex;gap:8px;margin-top:8px">
+                        <input id="uid" placeholder="User ID">
+                        <button onclick="getUserDetails()" class="ghost">Fetch</button>
+                    </div>
+                    <div id="userDetails" class="api-output user-details" style="margin-top:8px">
+                        <!-- Single user details + recent contacts will render here -->
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Create New User</h3>
+                    <div style="display:grid;gap:8px">
+                        <input id="cfname" placeholder="First Name">
+                        <input id="clname" placeholder="Last Name">
+                        <input id="cemail" placeholder="Email">
+                        <input id="cpass" placeholder="Password">
+                        <select id="crole">
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                        <div style="display:flex;gap:8px">
+                            <button onclick="createUser()" class="ghost">Create</button>
+                            <button type="button" class="secondary" onclick="document.getElementById('cfname').value='';document.getElementById('clname').value='';document.getElementById('cemail').value='';document.getElementById('cpass').value='';">Clear</button>
+                        </div>
+                        <p id="createMsg"></p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Update User</h3>
+                    <div style="display:grid;gap:8px">
+                        <input id="uid_u" placeholder="User ID">
+                        <input id="ufname" placeholder="First Name">
+                        <input id="ulname" placeholder="Last Name">
+                        <input id="uemail" placeholder="Email">
+                        <input id="upass" placeholder="Password (optional)">
+                        <select id="urole">
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                        <div style="display:flex;gap:8px">
+                            <button onclick="updateUser()" class="ghost">Update</button>
+                        </div>
+                        <p id="updateMsg"></p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Account Status</h3>
+                    <div style="display:flex;gap:8px">
+                        <input id="actID" placeholder="User ID">
+                        <button onclick="activateUser()" class="ghost">Activate</button>
+                        <button onclick="suspendUser()" class="ghost">Suspend</button>
+                    </div>
+                    <p id="statusMsg"></p>
+                </div>
+
+                <div class="card">
+                    <h3>Delete User</h3>
+                    <div style="display:flex;gap:8px">
+                        <input id="delUID" placeholder="User ID">
+                        <button onclick="deleteUser()" class="ghost">Delete</button>
+                    </div>
+                    <p id="deleteMsg"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>

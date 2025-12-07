@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Management Portal - Sign Up</title>
-    <link rel="stylesheet" href="/public/css/signup.css">
+    <link rel="stylesheet" href="/css/signup.css">
 </head>
 <body>
     <div class="container">
         <div class="welcome-section">
             <h1>Contact Portal</h1>
-            <p>Create your account today</p>
+            <p>Create your account</p>
         </div>
 
         <div class="signup-card">
@@ -18,41 +18,22 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label for="firstName">First Name</label>
-                        <input 
-                            type="text" 
-                            id="firstName" 
-                            name="firstName" 
-                            placeholder="John" 
-                            required
-                        >
+                        <input type="text" id="firstName" name="firstName" placeholder="John" required>
                     </div>
                     <div class="form-group">
                         <label for="lastName">Last Name</label>
-                        <input 
-                            type="text" 
-                            id="lastName" 
-                            name="lastName" 
-                            placeholder="Doe" 
-                            required
-                        >
+                        <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
                     </div>
                 </div>
 
                 <div class="form-group">
                     <label for="email">Email Address</label>
-                    <input 
-                        type="email" 
-                        id="email" 
-                        name="email" 
-                        placeholder="your.email@example.com" 
-                        required
-                    >
+                    <input type="email" id="email" name="email" placeholder="you@company.com" required>
                 </div>
 
                 <div class="form-group">
                     <label for="role">Select Role</label>
                     <select id="role" name="role" required>
-                        <option value="" disabled selected>Select your role</option>
                         <option value="user">User</option>
                         <option value="admin">Admin</option>
                     </select>
@@ -60,21 +41,12 @@
 
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input 
-                        type="password" 
-                        id="password" 
-                        name="password" 
-                        placeholder="Create a strong password" 
-                        required
-                    >
+                    <input type="password" id="password" name="password" placeholder="Create a strong password" required>
                 </div>
-
 
                 <div class="terms-checkbox">
                     <input type="checkbox" id="terms" name="terms" required>
-                    <label for="terms">
-                        I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
-                    </label>
+                    <label for="terms">I agree to the <a href="#">Terms</a> and <a href="#">Privacy</a></label>
                 </div>
 
                 <div class="success-message" id="successMessage"></div>
@@ -87,11 +59,11 @@
                 </div>
 
                 <div class="login-link">
-                    <a href="/views/user/login.html">Sign in to your account</a>
+                    <a href="/login">Sign in to your account</a>
                 </div>
             </form>
         </div>
     </div>
-    <script src="/public/js/auth.js"></script>
+    <script src="/js/auth.js"></script>
 </body>
 </html>

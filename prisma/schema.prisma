@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  firstName String    @map("first_name") @db.NVarChar(100)
+  lastName  String    @map("last_name") @db.NVarChar(100)
+  email     String    @unique @db.NVarChar(255)
+  password  String    @db.NVarChar(255)
+  role      String    @default("user") @db.NVarChar(20)
+  isActive  Boolean   @default(true) @map("is_active")
+  lastLogin DateTime? @map("last_login") @db.DateTime
+  createdAt DateTime  @default(now()) @map("created_at") @db.DateTime
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.DateTime
+
+  contacts   Contact[]
+
+  @@map("users")
+}
+
+model Contact {
+  id             Int       @id @default(autoincrement())
+  userId         Int       @map("user_id")
+  firstName      String    @map("first_name") @db.NVarChar(100)
+  lastName       String    @map("last_name") @db.NVarChar(100)
+  primaryPhone   String?   @map("primary_phone") @db.NVarChar(20)
+  secondaryPhone String?   @map("secondary_phone") @db.NVarChar(20)
+  workPhone      String?   @map("work_phone") @db.NVarChar(20)
+  mobilePhone    String?   @map("mobile_phone") @db.NVarChar(20)
+  primaryEmail   String?   @map("primary_email") @db.NVarChar(255)
+  secondaryEmail String?   @map("secondary_email") @db.NVarChar(255)
+  workEmail      String?   @map("work_email") @db.NVarChar(255)
+  homeAddress    String?   @map("home_address") @db.NVarChar(500)
+  workAddress    String?   @map("work_address") @db.NVarChar(500)
+  otherAddress   String?   @map("other_address") @db.NVarChar(500)
+  company        String?   @db.NVarChar(200)
+  jobTitle       String?   @map("job_title") @db.NVarChar(200)
+  notes          String?   @db.NVarChar(Max)
+  avatarUrl      String?   @map("avatar_url") @db.NVarChar(500)
+  tags           String?   @db.NVarChar(Max)
+  isDeleted      Boolean   @default(false) @map("is_deleted")
+  createdAt      DateTime  @default(now()) @map("created_at") @db.DateTime
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([firstName])
+  @@index([lastName])
+  @@index([company])
+  @@index([isDeleted])
+  @@map("contacts")
+}

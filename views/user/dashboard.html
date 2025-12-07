@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Contacts Manager</title>
-    <link rel="stylesheet" href="/public/css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 
 <body>
@@ -12,34 +12,181 @@
 
     <h1>Contact Manager</h1>
 
-    <div class="card">
-        <h2>Add Contact</h2>
-        <input id="firstName" type="text" placeholder="First Name">
-        <input id="lastName" type="text" placeholder="Last Name">
-        <input id="primaryPhone" type="text" placeholder="Primary Phone">
-        <input id="primaryEmail" type="email" placeholder="Primary Email">
-        <input id="company" type="text" placeholder="Company">
-        <input id="jobTitle" type="text" placeholder="Job Title">
-
-        <button onclick="addContact()">Add Contact</button>
+    <!-- Top search (sticky feel) -->
+    <div class="top-search">
+        <input id="searchInput" class="search-input" type="text" placeholder="Search name, company...">
+        <button onclick="searchContacts()" class="ghost">Search</button>
+        <button onclick="loadContacts()" class="secondary">Refresh</button>
     </div>
 
-
-    <div class="card">
-        <h2>Search Contacts</h2>
-        <input id="searchInput" type="text" placeholder="Search name, company...">
-        <button onclick="searchContacts()">Search</button>
-    </div>
-
+    <!-- Contacts grid -->
     <div class="card">
         <h2>All Contacts</h2>
-        <button onclick="loadContacts()">Refresh</button>
-
-        <div id="contactsList"></div>
+        <div class="contacts-wrapper">
+            <div id="contactsList"></div>
+        </div>
     </div>
 
-</div>
+    <!-- Add Contact (after contacts as requested) -->
+    <div class="card add-contact">
+        <h2>Add Contact</h2>
+        
+        <div class="form-section">
+            <h3>Basic Information</h3>
+            <div class="form-row">
+                <input id="firstName" type="text" placeholder="First Name *" required>
+                <input id="lastName" type="text" placeholder="Last Name *" required>
+            </div>
+        </div>
 
-<script src="/public/js/contact.js"></script>
+        <div class="form-section">
+            <h3>Phone Numbers</h3>
+            <div class="form-row">
+                <input id="primaryPhone" type="text" placeholder="Primary Phone">
+                <input id="secondaryPhone" type="text" placeholder="Secondary Phone">
+            </div>
+            <div class="form-row">
+                <input id="workPhone" type="text" placeholder="Work Phone">
+                <input id="mobilePhone" type="text" placeholder="Mobile Phone">
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Email Addresses</h3>
+            <div class="form-row">
+                <input id="primaryEmail" type="email" placeholder="Primary Email">
+                <input id="secondaryEmail" type="email" placeholder="Secondary Email">
+            </div>
+            <div class="form-row">
+                <input id="workEmail" type="email" placeholder="Work Email">
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Addresses</h3>
+            <textarea id="homeAddress" placeholder="Home Address" rows="2"></textarea>
+            <textarea id="workAddress" placeholder="Work Address" rows="2"></textarea>
+            <textarea id="otherAddress" placeholder="Other Address" rows="2"></textarea>
+        </div>
+
+        <div class="form-section">
+            <h3>Professional Information</h3>
+            <div class="form-row">
+                <input id="company" type="text" placeholder="Company">
+                <input id="jobTitle" type="text" placeholder="Job Title">
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Photo</h3>
+            <div class="photo-upload">
+                <input type="file" id="avatarInput" accept="image/*" onchange="previewAvatar(event, 'avatarPreview')">
+                <label for="avatarInput" class="file-label">
+                    <span>Choose Photo</span>
+                </label>
+                <div id="avatarPreview" class="avatar-preview"></div>
+            </div>
+            <p class="hint">Or paste image URL:</p>
+            <input id="avatarUrl" type="url" placeholder="Avatar URL (https://...)">
+        </div>
+
+        <div class="form-section">
+            <h3>Additional Information</h3>
+            <textarea id="notes" placeholder="Notes / Comments" rows="3"></textarea>
+            <input id="tags" type="text" placeholder="Tags (comma separated: friend, colleague, client)">
+        </div>
+
+        <button onclick="addContact()" class="btn-primary">Add Contact</button>
+        <button onclick="clearForm()" class="btn-secondary">Clear Form</button>
+    </div>
+
+    <div id="editBar">
+       <div class="editCard">
+            <span class="close-edit" onclick="closeEditBar()">&times;</span>
+            <h2>Edit Contact</h2>
+            
+            <!-- Photo Section -->
+            <div class="form-section">
+                <h3>Photo</h3>
+                <div class="photo-upload">
+                    <input type="file" id="editAvatarInput" accept="image/*" onchange="previewAvatar(event, 'editAvatarPreview')">
+                    <label for="editAvatarInput" class="file-label">
+                        <span>Change Photo</span>
+                    </label>
+                    <div id="editAvatarPreview" class="avatar-preview"></div>
+                </div>
+                <input id="editAvatarUrl" type="url" placeholder="Or paste image URL">
+            </div>
+
+            <!-- Basic Info -->
+            <input id="editFirstName" placeholder="First Name" class="editBox">
+            <input id="editLastName" placeholder="Last Name" class="editBox">
+            
+            <!-- Phones -->
+            <h4>Phone Numbers</h4>
+            <input id="editPrimaryPhone" placeholder="Primary Phone" class="editBox">
+            <input id="editSecondaryPhone" placeholder="Secondary Phone" class="editBox">
+            <input id="editWorkPhone" placeholder="Work Phone" class="editBox">
+            <input id="editMobilePhone" placeholder="Mobile Phone" class="editBox">
+            
+            <!-- Emails -->
+            <h4>Email Addresses</h4>
+            <input id="editPrimaryEmail" placeholder="Primary Email" class="editBox">
+            <input id="editSecondaryEmail" placeholder="Secondary Email" class="editBox">
+            <input id="editWorkEmail" placeholder="Work Email" class="editBox">
+            
+            <!-- Addresses -->
+            <h4>Addresses</h4>
+            <textarea id="editHomeAddress" placeholder="Home Address" class="editBox" rows="2"></textarea>
+            <textarea id="editWorkAddress" placeholder="Work Address" class="editBox" rows="2"></textarea>
+            <textarea id="editOtherAddress" placeholder="Other Address" class="editBox" rows="2"></textarea>
+            
+            <!-- Professional -->
+            <h4>Professional Info</h4>
+            <input id="editCompany" placeholder="Company" class="editBox">
+            <input id="editJobTitle" placeholder="Job Title" class="editBox">
+            
+            <!-- Notes -->
+            <h4>Notes</h4>
+            <textarea id="editNotes" placeholder="Notes" class="editBox" rows="3"></textarea>
+            <input id="editTags" placeholder="Tags (comma separated)" class="editBox">
+
+            <button id="saveEditBtn" onclick="saveEdit()">Save Changes</button>
+            <button id="cancelEditBtn" onclick="closeEditBar()">Cancel</button>
+        </div>
+    </div>
+    
+    <div class="export">
+        <h2>Export Contacts</h2>
+        <button onclick="exportContacts()">Export as CSV</button>
+    </div>
+
+  <div class="card">
+        <h2>Import Contacts from CSV</h2>
+        <div class="import-section">
+            <p>Upload a CSV file to import multiple contacts at once</p>
+            <button onclick="downloadTemplate()">📥 Download Template</button>
+            
+            <div class="file-upload-wrapper">
+                <input type="file" id="csvFileInput" accept=".csv" onchange="handleFileSelect(event)">
+                <label for="csvFileInput" class="file-label">
+                    <span id="fileName">Choose CSV file...</span>
+                </label>
+            </div>
+
+            <button onclick="importCSV()" id="importBtn" type="button" disabled>Import Contacts</button>
+            
+            <div id="importStatus" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress" id="importProgress"></div>
+                </div>
+                <p id="importMessage"></p>
+            </div>
+
+            <div id="importResults" style="display: none;"></div>
+        </div>
+    </div>
+
+<script src="/js/contact.js"></script>
 </body>
 </html>
